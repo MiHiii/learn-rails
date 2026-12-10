@@ -31,3 +31,10 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+
+# Ignore environment-specific Rails credential keys.
+/config/credentials/*.key
+
+# Ignore locally installed gems and test coverage output.
+/vendor/bundle/
+/coverage/
