@@ -1,3 +1,42 @@
-curl -X POST http://localhost:3000/users \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Taro","age":25}'
+@baseUrl = http://localhost:3000
+
+### Get all tasks
+GET {{baseUrl}}/tasks
+
+### Get task detail
+GET {{baseUrl}}/tasks/5
+
+### Create task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "task": {
+    "title": "Learn Rails CRUD",
+    "description": "Practice REST API",
+    "completed": false
+  }
+}
+
+### Create invalid task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "task": {
+    "title": ""
+  }
+}
+
+### Update task
+PATCH {{baseUrl}}/tasks/5
+Content-Type: application/json
+
+{
+  "task": {
+    "title": "Hello Rails"
+  }
+}
+
+### Delete task
+DELETE {{baseUrl}}/tasks/5
